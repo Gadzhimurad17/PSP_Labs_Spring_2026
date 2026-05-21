@@ -1,0 +1,297 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at 20% 30%, #0c0b0a 0%, #030202 100%);
+    font-family: 'Segoe UI', 'Georgia', serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" opacity="0.08"><path fill="none" d="M0 0h800v800H0z"/><path fill="%23e5cbaa" d="M0 0h800v800H0z" fill-opacity="0.06"/><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.3"/></svg>');
+    background-repeat: repeat;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.app-container {
+    max-width: 550px;
+    width: 100%;
+    background: #1c1712e6;
+    backdrop-filter: blur(2px);
+    border-radius: 36px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 215, 120, 0.2);
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 20px 24px 0 24px;
+}
+
+.tab {
+    background: #2a241ee0;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    font-family: 'Cinema', 'Georgia', serif;
+    color: #cfc7b5;
+    cursor: pointer;
+    border-radius: 28px 28px 16px 16px;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    text-transform: uppercase;
+}
+
+.tab.active {
+    background: #2f2820;
+    color: #f7d44a;
+    border-bottom: 2px solid #e6b422;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.tab:hover:not(.active) {
+    background: #3d342b;
+    color: #eedb9b;
+}
+
+.page {
+    display: none;
+    padding: 24px 28px 38px;
+    animation: fadeIn 0.25s;
+}
+
+.page.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.calculator {
+    background: #1f1b16;
+    border-radius: 38px;
+    padding: 20px;
+    box-shadow: inset 0 0 0 1px #5a4a37, 0 12px 28px black;
+    border: 1px solid #b38f50;
+}
+
+.calculator::before {
+    content: "⚔️ ⚡ 🛡️";
+    font-size: 12px;
+    text-align: center;
+    display: block;
+    color: #b27734;
+    margin-bottom: 12px;
+}
+
+#history {
+    background: #0e0b08cc;
+    color: #dbb45c;
+    font-size: 1rem;
+    font-family: 'Courier New', monospace;
+    text-align: right;
+    padding: 8px 16px;
+    margin-bottom: 6px;
+    border-radius: 24px;
+    border-bottom: 1px solid #a88648;
+    min-height: 2.4rem;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+#screen {
+    background: #0e0b08;
+    color: #ffdf89;
+    font-size: 44px;
+    font-family: 'Courier New', monospace;
+    text-align: right;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+    border-radius: 28px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.8), 0 1px 0 #65553e;
+    border-top: 1px solid #a88648;
+    border-bottom: 1px solid #3f2d1c;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.buttons button {
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 14px 0;
+    border-radius: 24px;
+    font-family: 'Cinema', 'Georgia', serif;
+    cursor: pointer;
+    transition: 0.15s;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.4);
+    border-bottom: 1px solid rgba(255,215,0,0.3);
+}
+
+.buttons button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.4);
+}
+
+/* Разноцветные кнопки */
+.btn-undo, .btn-redo {
+    background: #5c3e2b;
+    color: #ffdd99;
+    font-size: 28px;
+    box-shadow: 0 4px 0 #3a2519;
+}
+.btn-undo:hover, .btn-redo:hover { background: #7a543b; }
+
+.btn-clear {
+    background: #b13e3e;
+    color: #fff0e0;
+    box-shadow: 0 4px 0 #6e2525;
+}
+.btn-clear:hover { background: #cf4e4e; }
+
+.btn-square {
+    background: #2f6b2f;
+    color: #e0ffc0;
+    box-shadow: 0 4px 0 #1c451c;
+}
+.btn-square:hover { background: #3f873f; }
+
+.btn-op {
+    background: #d99e2e;
+    color: #2f2416;
+    font-size: 32px;
+    box-shadow: 0 4px 0 #8a631c;
+}
+.btn-op:hover { background: #f0b44a; }
+
+.btn-equals {
+    background: #eeba2c;
+    color: #25201a;
+    font-size: 28px;
+    font-weight: bolder;
+    box-shadow: 0 4px 0 #b87f1a;
+}
+.btn-equals:hover { background: #ffcd4a; }
+
+.btn-digit {
+    background: #4a3a2c;
+    color: #f5e2b0;
+    box-shadow: 0 4px 0 #2f241a;
+}
+.btn-digit:hover { background: #6b543e; }
+
+.btn-dot {
+    background: #4a3a2c;
+    color: #f5e2b0;
+    box-shadow: 0 4px 0 #2f241a;
+}
+.btn-dot:hover { background: #6b543e; }
+
+/* Стиль для кнопки смены знака */
+.btn-sign {
+    background: #5c4a32;
+    color: #ffecb3;
+    font-size: 28px;
+    box-shadow: 0 4px 0 #3a2e1f;
+    grid-column: span 4;   /* занимает всю ширину ряда */
+}
+.btn-sign:hover { background: #7a6242; }
+
+/* Стихотворение */
+.poem-section {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+}
+
+.poem-scroll {
+    background: #1f1a14c9;
+    backdrop-filter: blur(3px);
+    border-radius: 48px 24px 48px 24px;
+    padding: 18px 24px;
+    border: 1px solid #b88a46;
+    text-align: center;
+    transition: 0.2s;
+}
+.poem-scroll:hover {
+    transform: translateY(-3px);
+    border-color: #e6bc74;
+}
+.poem-icon { font-size: 28px; margin-bottom: 6px; }
+.poem-scroll h3 {
+    font-size: 1.3rem;
+    color: #ffdc97;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed #b88644;
+    display: inline-block;
+}
+.poem-lines {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #ecd9b0;
+    font-style: italic;
+}
+.poem-sub {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #c9a86b;
+}
+
+/* О проекте */
+.about {
+    background: #1f1913c9;
+    backdrop-filter: blur(2px);
+    border-radius: 32px;
+    padding: 28px 32px;
+    border: 1px solid #b88a46;
+    color: #efdfb7;
+}
+.about h1 {
+    font-size: 2.2rem;
+    color: #edc680;
+    border-left: 6px solid #eeb862;
+    padding-left: 18px;
+}
+.about h2 {
+    font-size: 1.5rem;
+    margin: 18px 0 8px;
+    color: #ffe0a3;
+    border-bottom: 1px solid #aa7b42;
+    display: inline-block;
+}
+.about li {
+    list-style-type: "❧ ";
+    margin-left: 24px;
+}
+
+@media (max-width: 480px) {
+    .buttons button { font-size: 18px; padding: 10px 0; }
+    #screen { font-size: 32px; padding: 14px 18px; }
+    .tab { padding: 8px 16px; font-size: 0.85rem; }
+    .poem-lines { font-size: 0.9rem; }
+    #history { font-size: 0.75rem; white-space: normal; }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор эльфийских рун — D&D стиль</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <div class="tabs">
+        <button class="tab active" onclick="showPage('calc')">⚔️ Калькулятор</button>
+        <button class="tab" onclick="showPage('about')">📜 О проекте</button>
+    </div>
+
+    <div id="page-calc" class="page active">
+        <div class="calculator">
+            <div id="history"></div>
+            <div id="screen">0</div>
+            <div class="buttons">
+                <button class="btn-undo" onclick="undo()">↩</button>
+                <button class="btn-redo" onclick="redo()">↪</button>
+                <button class="btn-clear" onclick="clearAll()">C</button>
+                <button class="btn-square" onclick="square()">x²</button>
+
+                <button class="btn-digit" onclick="addDigit('7')">7</button>
+                <button class="btn-digit" onclick="addDigit('8')">8</button>
+                <button class="btn-digit" onclick="addDigit('9')">9</button>
+                <button class="btn-op" onclick="setOp('/')">÷</button>
+
+                <button class="btn-digit" onclick="addDigit('4')">4</button>
+                <button class="btn-digit" onclick="addDigit('5')">5</button>
+                <button class="btn-digit" onclick="addDigit('6')">6</button>
+                <button class="btn-op" onclick="setOp('*')">×</button>
+
+                <button class="btn-digit" onclick="addDigit('1')">1</button>
+                <button class="btn-digit" onclick="addDigit('2')">2</button>
+                <button class="btn-digit" onclick="addDigit('3')">3</button>
+                <button class="btn-op" onclick="setOp('-')">−</button>
+
+                <button class="btn-digit" onclick="addDigit('0')">0</button>
+                <button class="btn-dot" onclick="addDot()">.</button>
+                <button class="btn-equals" onclick="calculate()">=</button>
+                <button class="btn-op" onclick="setOp('+')">+</button>
+
+                <!-- Новая кнопка смены знака (+/-) -->
+                <button class="btn-sign" onclick="toggleSign()">±</button>
+            </div>
+        </div>
+
+        <div class="poem-section">
+            <div class="poem-scroll">
+                <div class="poem-icon">🐉📜</div>
+                <h3>Баллада о кубиках и расчётах</h3>
+                <div class="poem-lines">
+                    Когда бросаешь ты свой d20,<br>
+                    Судьбу вершат не боги, а расчёт.<br>
+                    Но магия и чисел хоровод<br>
+                    Сражают драконов, ведя вперёд.<br>
+                    <span class="poem-sub">— неизвестный бард, 1489 DR</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-about" class="page">
+        <div class="about">
+            <h1>📖 О проекте</h1>
+            <p><strong>Калькулятор эльфийских рун</strong> — артефакт с поддержкой Undo/Redo, историей вычислений и сменой знака числа.</p>
+            <h2>✨ Возможности</h2>
+            <ul>
+                <li>Сложение, вычитание, умножение, деление, квадрат</li>
+                <li>Десятичные дроби, цепочки вычислений</li>
+                <li><strong>Смена знака числа (+/-)</strong> – делайте числа отрицательными</li>
+                <li><strong>Undo / Redo</strong> (стек до 30 шагов)</li>
+                <li><strong>История выражения</strong> над дисплеем</li>
+                <li>Защита от деления на ноль</li>
+            </ul>
+            <h2>🛡️ Технологии</h2>
+            <p>HTML5, CSS3 (Grid), JavaScript ES6, стек состояний</p>
+            <h2>🐉 Автор</h2>
+            <p>Учебный проект в стиле Dungeons & Dragons, 2025.</p>
+            <hr />
+            <p style="text-align: center;">⚔️ «Да прибудет с тобой магия верных вычислений» ⚔️</p>
+        </div>
+    </div>
+</div>
+
+<script src="Sript.js"></script>
+</body>
+</html>
